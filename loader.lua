@@ -35,7 +35,7 @@ local function runGame(gameInfo)
         return false
     end
     
-    protectedLoad(REPO .. gameInfo.gitPath .. "/main.lua")
+    protectedLoad(REPO .. gameInfo.gitPath)
     return true
 end
 
