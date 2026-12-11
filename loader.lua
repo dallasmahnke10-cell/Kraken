@@ -1,9 +1,21 @@
-local oldLoad = loadstring
-loadstring = function(code, name)
-    if type(code) == "table" and code.Body then
-        code = code.Body
+local oldHttpGet = game.HttpGet
+game.HttpGet = function(self, url, ...)
+    local res = oldHttpGet(self, url, ...)
+    if type(res) == "table" and res.Body then
+        return res.Body
     end
-    return oldLoad(code, name)
+    return res
+end
+
+local oldHttpGetGlobal = HttpGet
+if oldHttpGetGlobal then
+    HttpGet = function(url, ...)
+        local res = oldHttpGetGlobal(url, ...)
+        if type(res) == "table" and res.Body then
+            return res.Body
+        end
+        return res
+    end
 end
 
 local scripts = {
@@ -20,7 +32,7 @@ if url then
         if type(res) == "table" and res.Body then
             res = res.Body
         end
-        local fn = oldLoad(res)
+        local fn = loadstring(res)
         if fn then
             pcall(fn)
         end
