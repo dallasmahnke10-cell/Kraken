@@ -1,40 +1,48 @@
-local oldHttpGet = game.HttpGet
-game.HttpGet = function(self, url, ...)
-    local res = oldHttpGet(self, url, ...)
-    if type(res) == "table" and res.Body then
-        return res.Body
-    end
-    return res
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local executor = identifyexecutor and identifyexecutor() or "Unknown"
+local request = request or http_request or (syn and syn.request)
+local loadstring = loadstring
+
+if not request or not loadstring then
+    return LocalPlayer:Kick(`[Kraken] Unsupported executor: {executor}`)
 end
 
-local oldHttpGetGlobal = HttpGet
-if oldHttpGetGlobal then
-    HttpGet = function(url, ...)
-        local res = oldHttpGetGlobal(url, ...)
-        if type(res) == "table" and res.Body then
-            return res.Body
-        end
-        return res
+local function protectedLoad(url)
+    local success, response = pcall(request, { Url = url, Method = "GET" })
+    
+    if not success or type(response) ~= "table" or type(response.Body) ~= "string" then
+        return LocalPlayer:Kick(`[Kraken] Failed to download: {url}`)
+    end
+    
+    local loader = loadstring(response.Body)
+    if not loader then
+        return LocalPlayer:Kick(`[Kraken] Syntax error in: {url}`)
+    end
+    
+    return loader()
+end
+
+local REPO = "https://raw.githubusercontent.com/dallasmahnke10-cell/Kraken/main/"
+
+local supportedGames = protectedLoad(REPO .. "supportedGames.lua")
+
+local function runGame(gameInfo)
+    if type(gameInfo) ~= "table" then return false end
+    
+    if not table.find(gameInfo.placeIDs, game.PlaceId) and not table.find(gameInfo.placeIDs, game.GameId) then
+        return false
+    end
+    
+    protectedLoad(REPO .. gameInfo.gitPath .. "/main.lua")
+    return true
+end
+
+for _, gameInfo in pairs(supportedGames) do
+    if runGame(gameInfo) then
+        return
     end
 end
 
-local scripts = {
-    [29437813830973] = "https://raw.githubusercontent.com/dallasmahnke10-cell/Kraken/main/Degrade.lua",
-    [72920620366355] = "https://raw.githubusercontent.com/dallasmahnke10-cell/Kraken/main/OperationOne.lua",
-    [97410220632721] = "https://raw.githubusercontent.com/dallasmahnke10-cell/Kraken/main/Dropzone.lua",
-}
-
-local url = scripts[game.PlaceId]
-
-if url then
-    local ok, res = pcall(game.HttpGet, game, url)
-    if ok and res then
-        if type(res) == "table" and res.Body then
-            res = res.Body
-        end
-        local fn = loadstring(res)
-        if fn then
-            pcall(fn)
-        end
-    end
-end
+LocalPlayer:Kick("[Kraken] This game is not supported.")
