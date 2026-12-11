@@ -21,33 +21,27 @@ local function fetch(url)
 end
 
 local repo = "https://raw.githubusercontent.com/dallasmahnke10-cell/Kraken/main/"
-local gamesCode = fetch(repo .. "supportedGames.lua")
 
-if gamesCode ~= "" then
-    local fn = ls(gamesCode)
-    if fn then
-        local ok, games = pcall(fn)
-        if ok and type(games) == "table" then
-            for _, info in pairs(games) do
-                if table.find(info.placeIDs, game.PlaceId) or table.find(info.placeIDs, game.GameId) then
-                    
-                    local path = info.gitPath
-                    if not string.find(path, "%.lua$") then
-                        path = path .. ".lua"
-                    end
-                    
-                    local targetCode = fetch(repo .. path)
-                    if targetCode ~= "" then
-                        local targetFn = ls(targetCode)
-                        if targetFn then pcall(targetFn) end
-                    end
-                    return
-                end
-            end
+local games = {
+    [29437813830973] = "Degrade.lua",
+    [72920620366355] = "OperationOne.lua",
+    [97410220632721] = "Dropzone.lua",
+}
+
+local targetFile = games[game.PlaceId]
+
+if targetFile then
+    local targetCode = fetch(repo .. targetFile)
+    if targetCode ~= "" then
+        local fn = ls(targetCode)
+        if fn then
+            pcall(fn)
+        else
+            if lp then lp:Kick("[Kraken] Script syntax error.") end
         end
+    else
+        if lp then lp:Kick("[Kraken] Failed to download script.") end
     end
-end
-
-if lp then
-    lp:Kick("[Kraken] Game is not supported.")
+else
+    if lp then lp:Kick("[Kraken] Game is not supported.") end
 end
