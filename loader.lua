@@ -7,12 +7,14 @@ local scripts = {
 local url = scripts[game.PlaceId]
 
 if url then
-    local ok, code = pcall(function()
-        return game:HttpGet(url)
+    local fetch = request or http_request or (syn and syn.request) or function(o) return {Body = game:HttpGet(o.Url)} end
+    
+    local ok, res = pcall(function()
+        return fetch({ Url = url, Method = "GET" })
     end)
     
-    if ok and code then
-        local fn = loadstring(code)
+    if ok and res and res.Body then
+        local fn = loadstring(res.Body)
         if fn then
             pcall(fn)
         end
