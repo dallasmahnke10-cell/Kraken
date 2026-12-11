@@ -2,9 +2,9 @@ local pink = Color3.fromRGB(255, 0, 127)
 local black = Color3.fromRGB(0, 0, 0)
 
 local scripts = {
-    [29437813830973] = "https://raw.githubusercontent.com/yourname/repo/main/Degrade.lua",
-    [72920620366355] = "https://raw.githubusercontent.com/yourname/repo/main/OperationOne.lua",
-    [97410220632721] = "https://raw.githubusercontent.com/yourname/repo/main/Dropzone.lua",
+    [29437813830973] = "https://raw.githubusercontent.com/dallasmahnke10-cell/Kraken/main/Degrade.lua",
+    [72920620366355] = "https://raw.githubusercontent.com/dallasmahnke10-cell/Kraken/main/OperationOne.lua",
+    [97410220632721] = "https://raw.githubusercontent.com/dallasmahnke10-cell/Kraken/main/Dropzone.lua",
 }
 
 local gui = Instance.new("ScreenGui")
@@ -46,6 +46,8 @@ local url = scripts[game.PlaceId]
 
 if url then
     status.Text = "game id found"
+    task.wait(1)
+    
     local ok, code = pcall(function()
         return game:HttpGet(url)
     end)
@@ -62,6 +64,3 @@ if url then
 else
     status.Text = "game is not supported"
 end
-    1[29437813830973] = "Degrade",
-    [72920620366355] = "Operation One",
-    [97410220632721] = "Dropzone",
