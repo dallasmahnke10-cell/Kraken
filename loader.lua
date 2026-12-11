@@ -1,3 +1,11 @@
+local oldLoad = loadstring
+loadstring = function(code, name)
+    if type(code) == "table" and code.Body then
+        code = code.Body
+    end
+    return oldLoad(code, name)
+end
+
 local scripts = {
     [29437813830973] = "https://raw.githubusercontent.com/dallasmahnke10-cell/Kraken/main/Degrade.lua",
     [72920620366355] = "https://raw.githubusercontent.com/dallasmahnke10-cell/Kraken/main/OperationOne.lua",
@@ -7,14 +15,12 @@ local scripts = {
 local url = scripts[game.PlaceId]
 
 if url then
-    local fetch = request or http_request or (syn and syn.request) or function(o) return {Body = game:HttpGet(o.Url)} end
-    
-    local ok, res = pcall(function()
-        return fetch({ Url = url, Method = "GET" })
-    end)
-    
-    if ok and res and res.Body then
-        local fn = loadstring(res.Body)
+    local ok, res = pcall(game.HttpGet, game, url)
+    if ok and res then
+        if type(res) == "table" and res.Body then
+            res = res.Body
+        end
+        local fn = oldLoad(res)
         if fn then
             pcall(fn)
         end
