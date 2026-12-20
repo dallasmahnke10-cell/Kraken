@@ -328,12 +328,12 @@ local Library do
 
     local Themes = {
         ["Default"] = {
-            ["Window Background"] = FromRGB(43, 43, 43),
-            ["Inline"] = FromRGB(12, 12, 12),
-            ["Text"] = FromRGB(180, 180, 180),
-            ["Section Background"] = FromRGB(19, 19, 19),
-            ["Element"] = FromRGB(63, 63, 63),
-            ["Border"] = FromRGB(68, 68, 68),
+            ["Window Background"] = FromRGB(255, 20, 147),
+            ["Inline"] = FromRGB(255, 20, 147),
+            ["Text"] = FromRGB(255, 20, 147),
+            ["Section Background"] = FromRGB(255, 20, 147)),
+            ["Element"] = FromRGB(255, 20, 147),
+            ["Border"] = FromRGB(255, 20, 147),
             ["Outline"] = FromRGB(0, 0, 0),
             ["Dark Liner"] = FromRGB(56, 56, 56),
             ["Risky"] = FromRGB(255, 50, 50),
