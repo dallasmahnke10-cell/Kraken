@@ -4869,7 +4869,7 @@ local Library do
 
                 Name = Data.Name or Data.name or "Colorpicker",
                 Flag = Data.Flag or Data.flag or Library:NextFlag(),
-                Default = Data.Default or Data.default or Color3.fromRGB(255, 255, 255),
+                Default = Data.Default or Data.default or Color3.fromRGB(255, 20, 147),
                 Callback = Data.Callback or Data.callback or function() end,
                 Alpha = Data.Alpha or Data.alpha or false,
                 Count = Toggle.Count
@@ -5134,7 +5134,7 @@ local Library do
 
                 Name = Data.Name or Data.name or "Colorpicker",
                 Flag = Data.Flag or Data.flag or Library:NextFlag(),
-                Default = Data.Default or Data.default or Color3.fromRGB(255, 255, 255),
+                Default = Data.Default or Data.default or Color3.fromRGB(255, 20, 147),
                 Callback = Data.Callback or Data.callback or function() end,
                 Alpha = Data.Alpha or Data.alpha or false,
                 Count = Label.Count
